@@ -7,7 +7,8 @@ from openai import OpenAI
 
 load_dotenv()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
+if not client:
+    raise ValueError("OPENAI_API_KEY not set in environment")
 def plan_task(user_prompt):
 
     system_prompt = """
